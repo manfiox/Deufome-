@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DeuFome! — Receitas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="left">
+      <button id="menuBtn" class="icon-btn">☰</button>
+      <div class="logo">
+        <img src="./assets/logo.svg" alt="DeuFome!" />
+        <span>DeuFome!</span>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <input id="searchInput" type="search" placeholder="Buscar 🍴" />
+      <button id="searchBtn" class="icon-btn">🔍</button>
+    </div>
+    <div class="right">
+      <button id="profileBtn" class="icon-btn">👤</button>
+    </div>
+  </header>
+
+  <nav id="sideNav" class="side-nav" aria-hidden="true">
+    <button id="closeSide" class="close-side">✕</button>
+    <ul>
+      <li><a href="#home">Início</a></li>
+      <li><a href="#favorites">Favoritos</a></li>
+      <li><a href="#profile">Perfil</a></li>
+      <li><a href="#login">Entrar / Cadastro</a></li>
+    </ul>
+  </nav>
+
+  <main id="app">
+    <!-- Views rendered by JS -->
+  </main>
+
+  <footer class="bottom-nav">
+    <button class="round-btn" data-route="#profile">👤</button>
+    <button id="addBtn" class="fab">+</button>
+    <button class="round-btn" data-route="#favorites">❤️</button>
+  </footer>
+
+  <template id="homeTpl">
+    <section class="hero">
+      <h2 class="section-title">🍽 Recomendados</h2>
+      <div class="carousel" id="carousel"></div>
+    </section>
+    <section class="explore">
+      <h3 class="section-subtitle">Explorar</h3>
+      <div class="grid" id="exploreGrid"></div>
+    </section>
+  </template>
+
+  <template id="recipeTpl">
+    <article class="recipe-page">
+      <div class="recipe-media">
+        <img id="recipeImg" alt="imagem da receita">
+        <div class="recipe-actions">
+          <button id="favBtn" class="icon-like">♡</button>
+          <div class="rating" id="recipeRating">★★★★★</div>
+        </div>
+      </div>
+      <div class="recipe-body">
+        <h1 id="recipeTitle">Título da Receita</h1>
+        <p id="recipeDesc" class="muted">Descrição curta...</p>
+
+        <div class="chips">
+          <span class="chip">Dificuldade: <strong id="diff">Fácil</strong></span>
+          <span class="chip">Tempo: <strong id="time">45 min</strong></span>
+          <span class="chip">Porção: <strong id="portion">4–6</strong></span>
+        </div>
+
+        <h4>Ingredientes</h4>
+        <ul id="ingredients" class="ingredients"></ul>
+
+        <h4>Modo de preparo</h4>
+        <ol id="instructions" class="instructions"></ol>
+      </div>
+    </article>
+  </template>
+
+  <template id="favoritesTpl">
+    <section class="favorites">
+      <h2 class="page-title">Favoritos ❤️</h2>
+      <div id="favoritesList" class="favorites-list"></div>
+    </section>
+  </template>
+
+  <template id="favoritesEmptyTpl">
+    <section class="empty-fav">
+      <div class="empty-box">
+        <div class="empty-ico">⚠️</div>
+        <p>Nenhuma receita favorita ainda :(</p>
+        <button id="goExplore" class="primary">Confira nossas receitas!</button>
+      </div>
+    </section>
+  </template>
+
+  <template id="profileTpl">
+    <section class="profile">
+      <div class="profile-header">
+        <img class="avatar" src="https://via.placeholder.com/96" alt="avatar">
+        <div class="profile-info">
+          <h2>Roberto Anjosovich</h2>
+          <p class="muted">Exploro sabores, misturo influências e reinvento receitas...</p>
+          <div class="meta">28 • 1.2k seguidores • 180 seguindo</div>
+          <div class="profile-actions">
+            <button class="secondary">✉️ Mensagem</button>
+            <button class="secondary">🔗 Compartilhar</button>
+          </div>
+        </div>
+      </div>
+      <h3>Destaques</h3>
+      <div class="highlights" id="highlights"></div>
+    </section>
+  </template>
+
+  <template id="loginTpl">
+    <section class="auth">
+      <div class="auth-card">
+        <img src="./assets/logo.svg" alt="logo" class="auth-logo">
+        <h2>Bem-vindo!</h2>
+        <form id="authForm">
+          <input type="email" id="email" placeholder="E-mail" required>
+          <div class="pw-row">
+            <input type="password" id="password" placeholder="Senha" required>
+            <button type="button" class="icon-btn">👁️</button>
+          </div>
+          <div class="pw-row">
+            <input type="password" id="password2" placeholder="Confirmar senha">
+          </div>
+          <button class="primary full">Continuar</button>
+        </form>
+        <div class="social">
+          <button class="social-btn">G</button>
+          <button class="social-btn">f</button>
+          <button class="social-btn">IG</button>
+        </div>
+        <button class="tertiary">Continuar sem login</button>
+        <p class="small">Já tem uma conta? <a href="#login">Faça Login</a></p>
+      </div>
+    </section>
+  </template>
+
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
